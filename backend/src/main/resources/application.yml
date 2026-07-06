@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/nextstepai}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# NextStep AI Configuration
+app:
+  jwt:
+    # 256-bit key in HS256 algorithm format (minimum 32 bytes)
+    secret: ${JWT_SECRET:8Zz5tw0Ionm3XPZZ5JfG1p7pZlS78lK1oPz2xM3N5Q2w=!!nextstepai_secure_jwt_secret}
+    expiration-ms: 86400000 # 24 hours
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    api-url: https://generativelanguage.googleapis.com/v1beta/models
+    # Models to use
+    model-flash: gemini-2.0-flash
+    model-pro: gemini-2.0-flash
+  # Required to allow CORS access from Vite frontend
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+# --- Phase 3: Interview Coach (Agent 3) ---
+groq:
+  api:
+    key: ${GROQ_API_KEY:}
+    base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
+    model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+    question-timeout-ms: 15000
+    evaluation-timeout-ms: 15000
+
+interview:
+  # Number of questions before the session wraps up with a summary
+  max-questions-per-session: 6
+
+# --- Phase 5: ChromaDB (vector search) ---
+chroma:
+  base-url: ${CHROMA_URL:http://localhost:8000}
+  collections:
+    job-roles: job_roles
+    learning-resources: learning_resources
+    interview-memory: interview_memory

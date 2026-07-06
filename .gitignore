@@ -1,0 +1,25 @@
+# Secrets — never commit
+.env
+
+# Build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# Bundled Maven (large binary files — not needed in repo)
+.maven/
+
+# IDE / OS
+.vscode/settings.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temp test files
+*.ps1
+*.bat
+query

@@ -1,0 +1,316 @@
+/* ============================================================
+   NEXTSTEP AI — DESIGN TOKENS
+   Palette: confident signal-orange on warm white, near-black text.
+   Type: Space Grotesk (display) / Inter (body) / JetBrains Mono (data)
+   Signature motif: ascending "step" shapes — echoed in dividers,
+   progress bars, and card accents to tie back to the logo.
+   ============================================================ */
+
+:root {
+  /* Color */
+  --color-orange-500: #e8590c;   /* primary */
+  --color-orange-600: #b8430d;   /* deep rust — hover/active */
+  --color-orange-100: #ffe4d1;   /* tint — badges, highlights */
+  --color-orange-50: #fff3ea;    /* faint tint — hover backgrounds */
+
+  --color-bg: #fff9f5cc;           /* warm white page background */
+  --color-surface: #ffffffc8;      /* card/panel background */
+  --color-border: #f0e4dc;
+
+  --color-text: #1f1b18;         /* near-black, warm undertone */
+  --color-text-muted: #8a7f78;
+  --color-text-inverse: #fff9f5;
+
+  --color-success: #2f7a4f;
+  --color-danger: #c23b22;
+
+  /* Type */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(31, 27, 24, 0.04), 0 8px 24px rgba(31, 27, 24, 0.06);
+  --shadow-elevated: 0 4px 12px rgba(232, 89, 12, 0.18);
+
+  --max-width: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-orange-500);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-elevated);
+}
+
+.btn-primary:hover {
+  background: var(--color-orange-600);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-orange-500);
+  color: var(--color-orange-600);
+}
+
+.btn-google {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  width: 100%;
+}
+
+.btn-google:hover {
+  border-color: var(--color-orange-500);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Forms ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field input,
+.field textarea {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 15px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--color-orange-500);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.error-banner {
+  background: #fdeeea;
+  border: 1px solid #f3c8ba;
+  color: var(--color-danger);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+}
+
+/* ---------- Signature: ascending step divider ---------- */
+/* A quiet, recurring nod to the logo's staircase motif — used
+   between page sections instead of a plain <hr>. */
+
+.step-divider {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 20px;
+  margin: 40px 0;
+  opacity: 0.7;
+}
+
+.step-divider span {
+  display: block;
+  width: 22px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--color-orange-500), var(--color-orange-100));
+}
+
+.step-divider span:nth-child(1) { height: 30%; }
+.step-divider span:nth-child(2) { height: 55%; }
+.step-divider span:nth-child(3) { height: 75%; }
+.step-divider span:nth-child(4) { height: 100%; }
+.step-divider span:nth-child(5) { height: 65%; }
+
+/* ---------- Data / mono ---------- */
+
+.data-number {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-orange-600);
+}
+
+/* ---------- Select element base style ---------- */
+
+.field select {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 15px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s ease;
+  width: 100%;
+  cursor: pointer;
+}
+
+.field select:focus {
+  border-color: var(--color-orange-500);
+}
+
+/* ---------- Table base styles ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+td {
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Status badges ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-applied   { background: var(--color-orange-100); color: var(--color-orange-600); }
+.badge-interview { background: #e0f0ff; color: #1d4ed8; }
+.badge-offer     { background: #dcfce7; color: var(--color-success); }
+.badge-rejected  { background: #fdeeea; color: var(--color-danger); }
+
+/* ---------- Sidebar nav hover animation ---------- */
+
+nav a:hover {
+  color: var(--color-orange-600) !important;
+  background: var(--color-orange-50) !important;
+}

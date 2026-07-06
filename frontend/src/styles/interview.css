@@ -1,0 +1,724 @@
+/*
+  NextStep AI — Interview Coach
+  Visual concept: a hiring manager's notebook at night. Deep ink-blue
+  background like a notebook cover, warm amber accent (the "grade pen")
+  reserved only for the score, and a monospace tag label on each question
+  card that reads like a handwritten interview-topic sticker.
+*/
+
+:root {
+  --ink: #12151f;
+  --ink-panel: #1b1f2e;
+  --ink-panel-raised: #232840;
+  --hairline: #333a52;
+  --paper: #eef0f6;
+  --paper-dim: #a6acc4;
+  --amber: #e8963c;
+  --amber-soft: rgba(232, 150, 60, 0.14);
+  --good: #6fbf8a;
+  --rough: #d97878;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.interview-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #171b2a 0%, var(--ink) 60%);
+  color: var(--paper);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+}
+
+.interview-header {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 20px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  color: var(--paper-dim);
+}
+.status-connected { color: var(--good); border-color: var(--good); }
+.status-connecting { color: var(--amber); border-color: var(--amber); }
+.status-disconnected { color: var(--rough); border-color: var(--rough); }
+
+.interview-main {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Setup card ---------- */
+
+.setup-card {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.setup-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0;
+}
+
+.setup-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0;
+  color: var(--paper);
+}
+
+.setup-subtitle {
+  margin: 0 0 8px;
+  color: var(--paper-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--paper-dim);
+}
+
+.setup-field select {
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--paper);
+  font-size: 14px;
+  font-family: var(--font-body);
+}
+
+.btn-primary {
+  margin-top: 8px;
+  background: var(--amber);
+  color: #1a1206;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(232, 150, 60, 0.3);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Chat window ---------- */
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 320px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 6px 2px 12px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.row-left { justify-content: flex-start; }
+.row-right { justify-content: flex-end; }
+.row-center { justify-content: center; }
+
+.avatar {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+.avatar-interviewer {
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  color: var(--paper-dim);
+}
+.avatar-you {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  color: var(--amber);
+}
+
+.bubble {
+  max-width: 78%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.bubble-question {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble-answer {
+  background: var(--amber-soft);
+  border: 1px solid rgba(232, 150, 60, 0.4);
+  color: var(--paper);
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-error {
+  background: rgba(217, 120, 120, 0.12);
+  border: 1px solid var(--rough);
+  color: var(--rough);
+  font-size: 13px;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+.bubble-typing {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 14px 16px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--paper-dim);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pulse {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* ---------- Feedback card ---------- */
+
+.feedback-card {
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--amber);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.feedback-card.tier-rough { border-left-color: var(--rough); }
+.feedback-card.tier-great { border-left-color: var(--good); }
+
+.feedback-score {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+.feedback-score-number {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--amber);
+  line-height: 1;
+}
+.feedback-score-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--paper-dim);
+}
+
+.feedback-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.feedback-lines p { margin: 0; }
+.feedback-good { color: var(--paper); }
+.feedback-improve { color: var(--paper-dim); }
+.feedback-encouragement { color: var(--amber); font-style: italic; }
+
+/* ---------- Answer input ---------- */
+
+.answer-input {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 10px;
+}
+.answer-input textarea {
+  flex: 1;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.4;
+  padding: 6px 8px;
+}
+.answer-input textarea::placeholder {
+  color: var(--paper-dim);
+}
+.btn-send {
+  background: var(--amber);
+  color: #1a1206;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.btn-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Summary screen ---------- */
+
+.summary-card {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.summary-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.summary-score-number {
+  font-family: var(--font-display);
+  font-size: 56px;
+  color: var(--amber);
+}
+.summary-score-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-row {
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+}
+.summary-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+}
+.summary-row p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--paper);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .bubble { max-width: 88%; }
+  .setup-card, .summary-card { padding: 24px 18px; }
+}
+
+/* ================================================================
+   Phase 5 additions — Unified transcript, live STT, draggable panel
+   ================================================================ */
+
+/* ── Error banner above the setup form ────────────────────────── */
+.interview-error-banner {
+  width: 100%;
+  max-width: 640px;
+  background: rgba(217, 120, 120, 0.12);
+  border: 1px solid var(--rough);
+  color: var(--rough);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+/* ── Mic / speaker badge on bubbles ────────────────────────────── */
+.answer-mic-badge {
+  display: inline-block;
+  font-size: 11px;
+  margin-right: 6px;
+  opacity: 0.75;
+  vertical-align: middle;
+  user-select: none;
+}
+.feedback-spoken-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+.feedback-card {
+  position: relative; /* needed for feedback-spoken-badge */
+}
+
+/* ── Question bubble header (tag + optional speaker icon) ──────── */
+.bubble-question-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+/* Override the old standalone .tag margin since it now lives in the header */
+.bubble-question-header .tag {
+  margin-bottom: 0;
+}
+
+/* ── Live answer bubble (pulsing border while STT transcribing) ─── */
+.bubble-answer-live {
+  border-color: var(--amber) !important;
+  animation: live-border-pulse 1s infinite ease-in-out;
+}
+@keyframes live-border-pulse {
+  0%, 100% { border-color: rgba(232, 150, 60, 0.4); }
+  50%       { border-color: var(--amber); }
+}
+
+/* Live transcribing dot shown at the end of partial text */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-left: 5px;
+  vertical-align: middle;
+  animation: live-dot-blink 0.8s infinite ease-in-out;
+}
+@keyframes live-dot-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ── Draggable voice controls panel ────────────────────────────── */
+.draggable-voice-panel {
+  position: fixed;
+  z-index: 9999;
+  background: var(--ink-panel-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 170px;
+  max-width: 240px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  /* No margin/padding effect on siblings because position:fixed */
+  user-select: none;
+  touch-action: none; /* prevent scroll-hijack on mobile */
+  cursor: grab;
+}
+.draggable-voice-panel.dragging {
+  cursor: grabbing;
+  opacity: 0.9;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.drag-handle {
+  text-align: center;
+  color: var(--paper-dim);
+  font-size: 16px;
+  line-height: 1;
+  cursor: grab;
+  letter-spacing: 2px;
+}
+
+.voice-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.voice-select {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 5px 8px;
+  color: var(--paper);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  outline: none;
+}
+
+.voice-speed-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.voice-speed-label {
+  font-size: 11px;
+  color: var(--paper-dim);
+  white-space: nowrap;
+}
+.voice-speed-value {
+  font-size: 11px;
+  color: var(--paper-dim);
+  min-width: 28px;
+}
+
+.voice-mic-btn {
+  background: var(--ink-panel);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 7px 12px;
+  color: var(--paper);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.voice-mic-btn.listening {
+  background: rgba(232, 150, 60, 0.18);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.voice-mic-btn:hover:not(:disabled) {
+  background: var(--ink-panel-raised);
+}
+
+.voice-indicator {
+  font-size: 11.5px;
+  color: var(--amber);
+  font-weight: 600;
+}
+.voice-indicator-mic {
+  color: var(--good);
+  animation: mic-blink 0.9s infinite ease-in-out;
+}
+@keyframes mic-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* ================================================================
+   Voice feature additions — mic button, repeat button, mute toggle
+   ================================================================ */
+
+/* ── bubble-wrapper ──────────────────────────────────────────────
+   Wraps a bubble + its repeat button so the button sits flush
+   below the bubble without affecting the row layout.             */
+.bubble-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 78%;
+}
+.bubble-wrapper--center {
+  align-items: center;
+  max-width: 100%;
+  width: 100%;
+}
+/* The bubble inside the wrapper takes full wrapper width */
+.bubble-wrapper .bubble {
+  max-width: 100%;
+  width: 100%;
+}
+.bubble-wrapper .feedback-card {
+  width: 100%;
+}
+
+/* ── Repeat button ────────────────────────────────────────────────
+   Static play-icon + "Replay" label, shown under each AI bubble.
+   No animation — just a plain icon button in idle/hover state.   */
+.btn-repeat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: var(--paper-dim);
+  font-size: 11.5px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  margin-left: 38px; /* aligns under bubble text, past the avatar */
+}
+.btn-repeat:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.btn-repeat--center {
+  margin-left: 0;
+  margin-top: 2px;
+}
+
+/* ── Spoken badge (🔊) on question/feedback bubbles ──────────────*/
+.spoken-badge {
+  font-size: 11px;
+  opacity: 0.65;
+  user-select: none;
+}
+.spoken-badge--feedback {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+
+/* ── Mic button inside the answer input bar ───────────────────────
+   Sits between textarea and Send. Static icon, two states:
+     idle    — outlined mic, dim colour
+     active  — filled mic, red/amber to signal listening           */
+.btn-mic {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hairline);
+  background: transparent;
+  color: var(--paper-dim);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.btn-mic:hover:not(:disabled) {
+  color: var(--paper);
+  border-color: var(--paper-dim);
+}
+.btn-mic--active {
+  color: var(--rough);
+  border-color: var(--rough);
+  background: rgba(217, 120, 120, 0.12);
+}
+.btn-mic--active:hover {
+  background: rgba(217, 120, 120, 0.2);
+}
+.btn-mic:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Listening state: input bar gets a subtle amber glow */
+.answer-input--listening {
+  border-color: var(--rough);
+  box-shadow: 0 0 0 2px rgba(217, 120, 120, 0.18);
+}
+
+/* ── Mute toggle button in the header ────────────────────────────
+   Small icon button — speaker icon, two states: on / muted       */
+.btn-mute {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--paper-dim);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-mute:hover {
+  color: var(--paper);
+  border-color: var(--paper-dim);
+}
+.btn-mute--muted {
+  color: var(--rough);
+  border-color: var(--rough);
+  background: rgba(217, 120, 120, 0.1);
+}
+.btn-mute--muted:hover {
+  background: rgba(217, 120, 120, 0.18);
+}
+
+/* status pill stays on the right, mute sits just to its left */
+.interview-header {
+  align-items: center;
+}
