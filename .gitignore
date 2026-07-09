@@ -23,4 +23,5 @@ Thumbs.db
 *.ps1
 *.bat
 .env
+.env.example
 query
