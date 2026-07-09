@@ -17,7 +17,7 @@ FROM eclipse-temurin:21-jre-alpine AS runtime
 
 WORKDIR /app
 
-RUN addgroup -S nextstep && adduser -S nextstep -G nextstep
+RUN apk add --no-cache curl && addgroup -S nextstep && adduser -S nextstep -G nextstep
 USER nextstep
 
 COPY --from=builder /app/target/*.jar app.jar

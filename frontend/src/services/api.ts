@@ -9,7 +9,8 @@ import axios from 'axios'
  * baseURL always ends with /api — the fallback ensures this even if
  * VITE_API_BASE_URL is set to just http://localhost:8080 by mistake.
  */
-const rawBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+const fallbackBase = import.meta.env.PROD ? '/api' : 'http://localhost:8080/api'
+const rawBase = import.meta.env.VITE_API_BASE_URL || fallbackBase
 const baseURL = rawBase.endsWith('/api') ? rawBase : rawBase.replace(/\/?$/, '/api')
 
 export const api = axios.create({ baseURL })

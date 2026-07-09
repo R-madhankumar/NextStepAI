@@ -22,4 +22,5 @@ Thumbs.db
 # Temp test files
 *.ps1
 *.bat
+.env
 query
