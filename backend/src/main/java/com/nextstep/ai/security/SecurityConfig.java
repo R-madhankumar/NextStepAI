@@ -65,6 +65,7 @@ public class SecurityConfig {
         List<String> allowedOrigins = new ArrayList<>();
         allowedOrigins.add("http://localhost:3000");
         allowedOrigins.add("http://localhost:5173");
+        allowedOrigins.add("https://next-step-ai-tll2.vercel.app");
 
         if (frontendUrl != null && !frontendUrl.isBlank()) {
             Arrays.stream(frontendUrl.split(","))
