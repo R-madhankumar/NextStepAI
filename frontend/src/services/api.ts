@@ -9,10 +9,15 @@ import axios from 'axios'
  * baseURL always ends with /api — the fallback ensures this even if
  * VITE_API_BASE_URL is set to just http://localhost:8080 by mistake.
  */
-const fallbackBase = import.meta.env.PROD ? '/api' : 'http://localhost:8080/api'
-const rawBase = import.meta.env.VITE_API_BASE_URL || fallbackBase
-const baseURL = rawBase.endsWith('/api') ? rawBase : rawBase.replace(/\/?$/, '/api')
+const fallbackBase = import.meta.env.PROD 
+  ? 'https://nextstepai-2a9b.onrender.com/api' 
+  : 'http://localhost:8080/api'
 
+const rawBase = import.meta.env.VITE_API_BASE_URL || fallbackBase
+
+const baseURL = rawBase.endsWith('/api') 
+  ? rawBase 
+  : rawBase.replace(/\/?$/, '/api')
 export const api = axios.create({ baseURL })
 
 // Attach JWT from localStorage to every request
