@@ -6,7 +6,11 @@ import type {
   StartInterviewRequest,
 } from "../types/interview";
 
-const WS_URL = import.meta.env.VITE_WS_URL ?? "http://localhost:8080/ws/interview";
+const defaultWsUrl = typeof window !== 'undefined'
+  ? `${window.location.origin}/ws/interview`
+  : 'http://localhost:8080/ws/interview'
+
+const WS_URL = import.meta.env.VITE_WS_URL || defaultWsUrl;
 
 export type ConnectionStatus = "disconnected" | "connecting" | "connected" | "error";
 

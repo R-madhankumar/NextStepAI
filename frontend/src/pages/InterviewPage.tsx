@@ -388,8 +388,9 @@ export function InterviewPage() {
 
   const handleStart = useCallback(
     (request: StartInterviewRequest) => {
-      setStarted(true);
-      startInterview(request);
+      if (startInterview(request)) {
+        setStarted(true);
+      }
     },
     [startInterview]
   );
@@ -426,7 +427,7 @@ export function InterviewPage() {
       </header>
 
       <main className="interview-main">
-        {connectionError && !started && (
+        {connectionError && (
           <div className="interview-error-banner">⚠ {connectionError}</div>
         )}
 

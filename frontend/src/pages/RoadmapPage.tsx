@@ -49,6 +49,10 @@ export const RoadmapPage: React.FC = () => {
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (hoursPerWeek <= 0) {
+      setError('Please enter a valid weekly study commitment.')
+      return
+    }
     setLoading(true)
     setError(null)
     try {
@@ -63,6 +67,7 @@ export const RoadmapPage: React.FC = () => {
 
   const handleReset = () => {
     setRoadmap(null)
+    setError(null)
   }
 
   return (
@@ -93,7 +98,7 @@ export const RoadmapPage: React.FC = () => {
                 max={60}
                 required
                 value={hoursPerWeek}
-                onChange={(e) => setHoursPerWeek(parseInt(e.target.value))}
+                onChange={(e) => setHoursPerWeek(Number(e.target.value) || 0)}
               />
               <span className="field-hint">Be realistic — we'll tailor the milestones to your schedule.</span>
             </div>

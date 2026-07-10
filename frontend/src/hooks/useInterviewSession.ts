@@ -127,9 +127,10 @@ export function useInterviewSession() {
       const msg = `Cannot start: connection is "${status}". Wait for "connected" status and try again.`;
       console.error("[useInterviewSession]", msg);
       setConnectionError(msg);
-      return;
+      return false;
     }
     socketRef.current?.startInterview(request);
+    return true;
   }, [status]);
 
   const submitAnswer = useCallback((answerText: string, wasSpoken = false) => {
